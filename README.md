@@ -50,6 +50,19 @@ This was really easy if you knew what to do. Learning experience for me again.
 
 ## Day 26: Git Manage Remotes
 
+```
+ssh natasha@ststor01
+cd /usr/src/kodekloudrepos/xxxxx
+ls -l # Check for missing index.html
+sudo git remote -v    # Check for lack of new remote repo
+sudo git remote add dev_xxxx /opt/xfusioncorp_xxxx.git
+sudo git remote -v.   # Check for newly added remote
+cp /tmp/index.html .
+sudo git add .
+sudo git commit -m "Added index.html file"
+sudo git push dev_xxxx master
+```
+
 For this lab, we need to create a new git remote called dev_news and point it to /opt/xfusioncorp_news.git . Then, we need to copy a file into our master branch, add, commit, and push it to the right remote repo. Now, I'm going to use AI for the first part because origianlly, we're in `/opt/news.git` for the remote repo and we're in `/usr/src/kodekloudrepos/news` for our locally cloned repo. I'm getting a little confused on the remote and locally cloned part so I want to make sure I'm doing that properly. 
 
 Okay first, a remote is a nickname that points to another Git repo. It is not another clone and no additional directories get created. It's just a pointer. Think of it as a saved push/pull destination. Another analogy was say you have your mom's number and your dad's number. You can tell the phone to send this message to your mom and then the phone will find your mom (remote), then find her number (the destination repo), and send her a message (your add and commit). It's just a pointer. It's no data or anything. You're just allowed to use the nickname of it to push your changes somewhere. 
