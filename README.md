@@ -28,8 +28,15 @@ This wasn't a hard lab but moreso I didn't feel very sure about what I was looki
 ## Day 28: Git Cherry Pick
 
 ```
-
+ssh natasha@ststor01
+cd /usr/src/kodekloudrepos/xxxxx
+sudo git log --oneline
+sudo git switch master
+sudo git cherry-pick <insert-hash>   # Use the hash that you saw from git log and lab prompt. Type the exact hash in
+sudo git push origin master
 ```
+
+UPDATE 2: Think of chery-pick as merging a side branch into the main branch except for a specific commit. In our case, we have a master and feature branch. To do a typical merge, you would switch to the master branch and then merge the feature branch into the master branch using `git merge feature`. You're bringing feature into the master. For cherry-pick, you still need to switch back to the master branch and then specify the specific commit you want to bring in. Then you can push to your origin repo. 
 
 What is git cherry pick? It's exactly what it sounds like. You can pick and choose specific git commits to merge into your master branch instead of committing all the changes that you made. I wasn't aware of this concept so lets give it a try. 
 
