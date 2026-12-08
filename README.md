@@ -79,13 +79,16 @@ On to the next.
 ssh natasha@ststor01
 cd /usr/src/kodekloudrepos/media
 sudo git branch datacenter
-sudo git switch branch datacenter
+sudo git switch datacenter
 sudo cp /tmp/index.html .
 sudo git add .
-sudo commit -m "Added index.html file
+sudo git commit -m "Added index.html file"
+sudo git push origin datacenter
 sudo git switch master
 sudo git merge datacenter
 sudo git push origin master
+
+sudo git show origin/master:index.html     # Great verification check. Basically a remote cat command on the original repo
 ```
 
 Okay here's the scenario. We have a repo located at `/opt/demo.git` and a clone of this repo in `/usr/src/kodekloudrepos` on the storage server (ststor01). We need to create a branch called xfusion from the clone repo and then copy the `/tmp/index.html` file on the storage server into the repo. Then, we need to add/commit this file in the new branch and merge back that branch into the master branch. Finally, we need to push the changes to the origin for both of the branches. 
