@@ -75,6 +75,19 @@ On to the next.
 
 ## Day 25: Git Merge Branches
 
+```
+ssh natasha@ststor01
+cd /usr/src/kodekloudrepos/media
+sudo git branch datacenter
+sudo git switch branch datacenter
+sudo cp /tmp/index.html .
+sudo git add .
+sudo commit -m "Added index.html file
+sudo git switch master
+sudo git merge datacenter
+sudo git push origin master
+```
+
 Okay here's the scenario. We have a repo located at `/opt/demo.git` and a clone of this repo in `/usr/src/kodekloudrepos` on the storage server (ststor01). We need to create a branch called xfusion from the clone repo and then copy the `/tmp/index.html` file on the storage server into the repo. Then, we need to add/commit this file in the new branch and merge back that branch into the master branch. Finally, we need to push the changes to the origin for both of the branches. 
 
 Now, I've never worked with local repos before and while I've done the git init, commit, clone, and push commands for working with my GitHub, I'm not too familiar with this process of merging branches and pushing to local repos. I'm going to ask AI for some help here. This may be more of a "get it under your fingers" lab experience than me doing it from my own knowledge. 
@@ -95,6 +108,17 @@ Personal Notes:
 So in summary, you have your working directory. You make your changes. You add those changes so those files we be tracked. You then commit those changes to that side branch. You think merge that branch with the master branch for your locally cloned repo. Lastly, you push the changes from your local repo to your prod (remote or origin) repo. 
 
 ## Day 24: Git Create Branches
+
+```
+ssh natasha@ststor01
+cd /usr/src/kodekloudrepos/beta
+sudo git switch master
+sudo git branch xfusioncorp_beta
+sudo git switch xfusioncorp_beta
+sudo git branch
+
+```
+
 Last one for the day. We need to create a branch from the master branch. That's it that's all. Why is branching important? Might as well ask that while we're here. Branching is the same as forking except think about if this was internal to our organization. Yes, we have permissions to push this code to our overall repo but this also allows us to make changes, the senior engineer can review those changes during a pull request, and then merge or deny the request as they see fit. The branch is where we make our code changes without affecting the main repo and then we merge the branch with the main repo once it's approved. 
 
 I ran into the fatal: detected dubious ownership message again. The CLI wanted me to run the given command to bypass this. Once I did that, I used `git status` and `ls -la` to check if this I was in the repo ( the .git file confirms this ) and it showed me that I was in the branch kodekloud_official. I believe I need to be on the master branch. Use the `git switch master` command to switch to the main branch. Now use the the `git branch xfusioncorp_official` command to make a branch from the master branch. Your branch should have the same files under it as the master branch. 
