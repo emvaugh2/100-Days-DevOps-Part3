@@ -24,10 +24,12 @@ Okay lets get started. I just noticed you can see the Author of the commits on t
 
 This wasn't a hard lab but moreso I didn't feel very sure about what I was looking at exactly. It wasn't very clearly stated where to assign reviewers, what constitutes a review, how to actually merge it on the reviewers side, etc. I'll sort out the visuals with AI but I was able to complete this by myself. 
 
-Personal Notes:
-
 
 ## Day 28: Git Cherry Pick
+
+```
+
+```
 
 What is git cherry pick? It's exactly what it sounds like. You can pick and choose specific git commits to merge into your master branch instead of committing all the changes that you made. I wasn't aware of this concept so lets give it a try. 
 
@@ -37,14 +39,19 @@ That completed the lab! Pretty easy.
 
 ## Day 27: Git Revert Some Changes
 
+
+```
+sudo git revert --no-commit HEAD
+sudo git commit -m "<whatever the custom message is>"
+```
+
+UPDATE 2: Lets break down the `git revert --no-commit HEAD` command. The base command is git revert. The --no-commit part tells git to not actually apply the new commit that comes from git revert (although it's still just a reversal of a previous commit). This allows you to make a new commit with a custom message because I think git revert will just say `revert <whatever your original custom message is` instead of commit <whatever the original custom message was>. So you don't need to include --no-commit if you don't want to create a separate commit. The HEAD part just says revert the previous commit from whever I currently am. You can use `git log --one-line` to see exactly where you are but you can also use the git commit's hash of the specific commit you want to revert. I like the hash better than the HEAD. It's more precise. 
+
 Okay we need to remove the last commit we did. I've never done this before so I'm going to look at the man pages. 
 
-UPDATE: I asked AI to help me understand the question. I didn't know what the lab was really even asking me. SO the point of this lab is to use the `git revert` command. This is not the same as remove or reset. The revert command basically just reverses a commit from your history. You can see your history commits using `git log`. So if you have 2 commits and say you want to reverse the changes of the second commit, using `git revert <commit_name>` is like adding a THIRD commit but the only action done by this third commit is reversing the actions of the second commit. 
+UPDATE: I asked AI to help me understand the question. I didn't know what the lab was really even asking me. So the point of this lab is to use the `git revert` command. This is not the same as remove or reset. The revert command basically just reverses a commit from your history. You can see your history commits using `git log`. So if you have 2 commits and say you want to reverse the changes of the second commit, using `git revert <commit_name>` is like adding a THIRD commit but the only action done by this third commit is reversing the actions of the second commit. 
 
 So your first commit will be there but after the revert, you'll have 3 commits but only the effects of the first one. I would assume this is more for like, accounting all actions. Instead of just erasing a mistake, it can still be documented by the effects done by the mistake are reversed. Here were the only two commands for this lab:
-- git revert --no-commit HEAD
-- git commit -m "revert apps"
-
 
 This was really easy if you knew what to do. Learning experience for me again. 
 
